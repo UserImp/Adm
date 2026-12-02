@@ -8,12 +8,40 @@
 :root{--bg-main:#0e0a16;--bg-card:#161021;--bg-surface:#211931;--bg-result:#1d152c;--border-neon:#8c25d3;--border-subtle:#35294d;--border-result:#302447;--btn-purple-bg:#2a1e40;--btn-purple-border:#48356b;--btn-purple-hover:#34264f;--btn-red-bg:#2a141c;--btn-red-border:#59222f;--btn-red-text:#ff6b6b;--text-primary:#fff;--text-secondary:#e8e2f0;--text-muted:#9e95ae;--text-placeholder:#706682}
 *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
 body{background:var(--bg-main);display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:100vh;padding:12px;color:var(--text-primary)}
+body.modal-open{overflow:hidden}
 .calculator-card{background:var(--bg-card);border:2px solid var(--border-neon);border-radius:18px;box-shadow:0 0 28px rgba(140,37,211,.35),inset 0 0 15px rgba(140,37,211,.1);width:100%;max-width:460px;padding:16px;position:relative;display:flex;flex-direction:column}
 .reports-bar{background:var(--bg-result);border:1px solid var(--border-subtle);border-radius:10px;padding:7px 10px;margin-bottom:10px;display:flex;align-items:flex-start;justify-content:space-between;gap:6px;transition:border-color .25s,box-shadow .25s}
 .reports-bar.pulse{border-color:#2ecc71;box-shadow:0 0 12px rgba(46,204,113,.25)}
 .reports-info{display:flex;align-items:center;gap:6px;min-width:0;flex-wrap:wrap}
-.reports-label{font-size:11px;font-weight:800;letter-spacing:.4px;color:var(--text-muted);text-transform:uppercase;white-space:nowrap}
-.reports-count{background:var(--bg-surface);border:1px solid var(--border-neon);border-radius:6px;padding:2px 8px;font-size:14px;font-weight:800;color:var(--text-primary);min-width:30px;text-align:center;box-shadow:inset 0 0 8px rgba(140,37,211,.2)}
+.reports-trigger{display:inline-flex;align-items:center;gap:5px;cursor:pointer;user-select:none;-webkit-user-select:none;border-radius:6px;padding:1px 3px;margin:-1px -3px;transition:.2s}
+.reports-trigger:hover .reports-label{color:var(--text-primary)}
+.reports-trigger:hover .reports-count{border-color:#b24bf3}
+.reports-label{font-size:11px;font-weight:800;letter-spacing:.4px;color:var(--text-muted);text-transform:uppercase;white-space:nowrap;transition:color .2s}
+.reports-count{background:var(--bg-surface);border:1px solid var(--border-neon);border-radius:6px;padding:2px 8px;font-size:14px;font-weight:800;color:var(--text-primary);min-width:30px;text-align:center;box-shadow:inset 0 0 8px rgba(140,37,211,.2);transition:border-color .2s}
+.reports-week-arrow{font-size:9px;color:var(--text-muted);transition:transform .2s}
+.reports-trigger.open .reports-week-arrow{transform:rotate(180deg);color:var(--text-primary)}
+.week-stats-panel{display:none;background:var(--bg-result);border:1px solid var(--border-subtle);border-radius:10px;padding:9px 10px;margin:-4px 0 10px}
+.week-stats-panel.open{display:block}
+.week-stats-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:7px;font-size:10px;font-weight:800;letter-spacing:.5px;color:var(--text-muted);text-transform:uppercase}
+.week-stats-total{color:var(--text-secondary)}
+.week-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.week-day{background:var(--bg-surface);border:1px solid var(--border-subtle);border-radius:7px;padding:5px 2px;text-align:center;display:flex;flex-direction:column;gap:2px;user-select:none;-webkit-user-select:none;transition:.15s}
+.week-day.has-val{cursor:pointer}
+.week-day.has-val:hover{border-color:var(--border-neon);background:var(--btn-purple-bg)}
+.week-day.today{border-color:var(--border-neon);box-shadow:inset 0 0 8px rgba(140,37,211,.25)}
+.week-day.confirm-ready{background:#6b1d2f!important;border-color:#ff6b6b!important;box-shadow:none}
+.week-day-name{font-size:10px;font-weight:800;color:var(--text-muted)}
+.week-day.today .week-day-name{color:#c982ff}
+.week-day.confirm-ready .week-day-name{color:#fff}
+.week-day-val{font-size:13px;font-weight:800;color:var(--text-primary);font-variant-numeric:tabular-nums}
+.week-stats-footer{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:7px}
+.week-stats-hint{font-size:10px;color:var(--text-placeholder)}
+.btn-week-clear{background:var(--btn-red-bg);border:1px solid var(--btn-red-border);border-radius:6px;padding:3px 8px;color:var(--btn-red-text);font-size:10px;font-weight:700;cursor:pointer;transition:.2s;flex-shrink:0}
+.btn-week-clear:hover{filter:brightness(1.15)}
+.btn-week-clear.confirm-ready{background:#6b1d2f;border-color:#ff6b6b;color:#fff}
+.total-reports-row{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:8px;padding-top:8px;border-top:1px solid var(--border-subtle)}
+.total-reports-info{display:flex;align-items:center;gap:6px;font-size:10px;font-weight:800;letter-spacing:.4px;color:var(--text-muted);text-transform:uppercase}
+.total-reports-badge{background:var(--bg-surface);border:1px solid var(--border-subtle);border-radius:6px;padding:2px 8px;font-size:12px;font-weight:800;color:var(--text-primary);font-variant-numeric:tabular-nums}
 .sw-box{display:inline-flex;align-items:center;background:var(--bg-surface);border:1px solid var(--border-subtle);border-radius:6px;overflow:hidden;transition:.2s}
 .sw-box.running{border-color:#2ecc71;box-shadow:0 0 8px rgba(46,204,113,.2)}
 .sw-box.paused{border-color:#e67e22}
@@ -115,29 +143,35 @@ body{background:var(--bg-main);display:flex;flex-direction:column;justify-conten
 .btn-add-action{flex-shrink:0;background:var(--btn-purple-bg);border:1px solid var(--btn-purple-border);border-radius:5px;padding:3px 9px;color:var(--text-secondary);font-size:10px;font-weight:700;cursor:pointer;transition:.2s;white-space:nowrap}
 .btn-add-action:hover{background:var(--btn-purple-hover);border-color:var(--border-neon)}
 .bottom-spacer{margin-top:6px}
-.faq-card{position:relative;z-index:25;width:100%;max-width:460px;margin-top:10px;background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:14px;transition:border-color .2s}
-.faq-card.open{border-color:var(--border-neon)}
-.faq-header{position:relative;padding:9px 28px;font-size:12px;font-weight:800;letter-spacing:.6px;color:var(--text-muted);cursor:pointer;display:flex;align-items:center;justify-content:center;user-select:none;-webkit-user-select:none;border-radius:13px;transition:.2s}
-.faq-header:hover{background:var(--bg-surface);color:var(--text-primary)}
-.faq-card.open .faq-header{color:var(--text-primary);border-bottom:1px solid var(--border-subtle);border-radius:13px 13px 0 0}
-.faq-card.open.open-up .faq-header{border-bottom:none;border-top:1px solid var(--border-subtle);border-radius:0 0 13px 13px}
-.faq-arrow{position:absolute;right:12px;font-size:10px;transition:transform .2s}
-.faq-card.open .faq-arrow{transform:rotate(180deg)}
-.faq-body{display:none;padding:10px 12px;flex-direction:column;gap:8px}
-.faq-card.open .faq-body{display:flex}
-.faq-card.open.open-up .faq-body{position:absolute;bottom:100%;left:-1px;right:-1px;background:var(--bg-card);border:1px solid var(--border-neon);border-bottom:none;border-radius:14px 14px 0 0;box-shadow:0 -10px 26px rgba(0,0,0,.65);max-height:70vh;overflow-y:auto}
-.faq-sub{background:var(--bg-result);border:1px solid var(--border-result);border-radius:8px;overflow:hidden}
-.faq-sub-head{position:relative;padding:7px 26px 7px 10px;font-size:11px;font-weight:700;color:var(--text-secondary);cursor:pointer;user-select:none;transition:.2s}
+.faq-trigger-btn{width:100%;max-width:460px;margin-top:10px;background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:14px;padding:10px 16px;font-size:12px;font-weight:800;letter-spacing:.6px;color:var(--text-muted);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;user-select:none;-webkit-user-select:none;transition:.2s}
+.faq-trigger-btn:hover{background:var(--bg-surface);border-color:var(--border-neon);color:var(--text-primary)}
+.faq-modal-overlay{display:none;position:fixed;inset:0;z-index:100;background:rgba(8,5,14,.8);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);align-items:center;justify-content:center;padding:14px}
+.faq-modal-overlay.open{display:flex}
+.faq-modal-window{width:100%;max-width:480px;max-height:84vh;background:var(--bg-card);border:2px solid var(--border-neon);border-radius:16px;box-shadow:0 16px 48px rgba(0,0,0,.75),0 0 24px rgba(140,37,211,.3);display:flex;flex-direction:column;overflow:hidden}
+.faq-modal-top{display:flex;align-items:center;justify-content:space-between;padding:11px 14px;border-bottom:1px solid var(--border-subtle);background:var(--bg-surface);flex-shrink:0}
+.faq-modal-title{font-size:13px;font-weight:800;letter-spacing:.6px;color:var(--text-primary)}
+.faq-modal-close{background:var(--btn-red-bg);border:1px solid var(--btn-red-border);border-radius:8px;width:28px;height:28px;color:var(--btn-red-text);font-size:13px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.2s}
+.faq-modal-close:hover{background:#6b1d2f;border-color:#ff6b6b;color:#fff}
+.faq-modal-scroll{flex:1;overflow-y:auto;padding:10px 12px;display:flex;flex-direction:column;gap:6px;-webkit-overflow-scrolling:touch}
+.faq-modal-footer{padding:10px 12px;border-top:1px solid var(--border-subtle);background:var(--bg-card);flex-shrink:0}
+@media(max-width:520px){
+.faq-modal-overlay{align-items:flex-end;padding:0}
+.faq-modal-window{max-width:100%;max-height:86vh;border-radius:18px 18px 0 0;border-bottom:none}
+}
+.faq-sub{background:var(--bg-result);border:1px solid var(--border-result);border-radius:9px;overflow:hidden;flex-shrink:0;transition:border-color .2s}
+.faq-sub.open{border-color:var(--border-neon)}
+.faq-sub-head{position:relative;padding:9px 28px 9px 11px;font-size:12px;font-weight:700;color:var(--text-secondary);cursor:pointer;user-select:none;transition:.2s}
 .faq-sub-head:hover{background:var(--btn-purple-bg);color:var(--text-primary)}
-.faq-sub-head::after{content:'▼';position:absolute;right:10px;font-size:9px;color:var(--text-muted);transition:transform .2s}
-.faq-sub.open .faq-sub-head::after{transform:rotate(180deg)}
-.faq-sub-text{display:none;padding:8px 10px;border-top:1px solid var(--border-subtle);font-size:11px;line-height:1.45;color:var(--text-muted);white-space:pre-wrap;word-break:break-word}
+.faq-sub.open .faq-sub-head{background:var(--btn-purple-bg);color:var(--text-primary)}
+.faq-sub-head::after{content:'▼';position:absolute;right:11px;top:50%;transform:translateY(-50%);font-size:9px;color:var(--text-muted);transition:transform .2s}
+.faq-sub.open .faq-sub-head::after{transform:translateY(-50%) rotate(180deg);color:var(--text-primary)}
+.faq-sub-text{display:none;padding:9px 11px;border-top:1px solid var(--border-subtle);font-size:12px;line-height:1.5;color:var(--text-muted);white-space:pre-wrap;word-break:break-word}
 .faq-sub-text b{color:var(--text-primary);font-weight:700}
 .faq-sub.open .faq-sub-text{display:block}
-.backup-box{background:var(--bg-result);border:1px solid var(--border-result);border-radius:8px;padding:8px 10px}
+.backup-box{background:var(--bg-result);border:1px solid var(--border-result);border-radius:9px;padding:8px 10px}
 .backup-title{font-size:10px;font-weight:800;letter-spacing:.6px;color:var(--text-muted);margin-bottom:6px;text-transform:uppercase}
 .backup-btns{display:flex;gap:6px}
-.backup-btn{flex:1;background:var(--btn-purple-bg);border:1px solid var(--btn-purple-border);border-radius:6px;padding:6px 8px;color:var(--text-secondary);font-size:11px;font-weight:700;cursor:pointer;text-align:center;transition:.2s}
+.backup-btn{flex:1;background:var(--btn-purple-bg);border:1px solid var(--btn-purple-border);border-radius:6px;padding:7px 8px;color:var(--text-secondary);font-size:11px;font-weight:700;cursor:pointer;text-align:center;transition:.2s}
 .backup-btn:hover{background:var(--btn-purple-hover);border-color:var(--border-neon);color:var(--text-primary)}
 .backup-btn.ok{border-color:#2ecc71;background:#162e23;color:#2ecc71}
 .backup-btn.err{border-color:var(--btn-red-border);background:var(--btn-red-bg);color:var(--btn-red-text)}
@@ -152,8 +186,11 @@ body{background:var(--bg-main);display:flex;flex-direction:column;justify-conten
 <div class="calculator-card">
 <div class="reports-bar" id="reportsBar">
 <div class="reports-info">
+<div class="reports-trigger" id="reportsTrigger" onclick="toggleWeekStats()" title="Нажми, чтобы открыть статистику репортов">
 <span class="reports-label">Мои репорты:</span>
 <span class="reports-count" id="reportsCount">0</span>
+<span class="reports-week-arrow">▼</span>
+</div>
 <div class="sw-box" id="swBox" title="Нажми на время для паузы / продолжения">
 <span class="sw-time" id="swTime" onclick="toggleStopwatch()">00:00</span>
 <button type="button" class="sw-reset" id="btnResetSw" onclick="resetStopwatch()" title="Сбросить секундомер">↺</button>
@@ -163,6 +200,24 @@ body{background:var(--bg-main);display:flex;flex-direction:column;justify-conten
 <div class="reports-actions">
 <button type="button" class="btn-rep btn-rep-minus" onclick="decrementReports()">−1</button>
 <button type="button" class="btn-rep btn-rep-clear" id="btnClearReports" onclick="handleClearReports()">Сброс.</button>
+</div>
+</div>
+<div class="week-stats-panel" id="weekStatsPanel">
+<div class="week-stats-head">
+<span>Репорты за неделю:</span>
+<span class="week-stats-total">За неделю: <b id="weekTotalCount">0</b></span>
+</div>
+<div class="week-grid" id="weekGrid"></div>
+<div class="week-stats-footer">
+<span class="week-stats-hint">Нажми на день, чтобы сбросить</span>
+<button type="button" class="btn-week-clear" id="btnClearWeek" onclick="handleClearWeek()">Очистить неделю</button>
+</div>
+<div class="total-reports-row">
+<div class="total-reports-info">
+<span>Общее кол-во репортов:</span>
+<span class="total-reports-badge" id="allTimeReportsCount">0</span>
+</div>
+<button type="button" class="btn-week-clear" id="btnClearTotal" onclick="handleClearTotal()">Сбросить общее</button>
 </div>
 </div>
 <div class="top-tabs">
@@ -197,14 +252,20 @@ body{background:var(--bg-main);display:flex;flex-direction:column;justify-conten
 <div class="add-action-bottom"><div class="block-selector"><button type="button" class="block-opt selected" id="opt-main" onclick="selectMode('main')">Основные</button><button type="button" class="block-opt" id="opt-nrp" onclick="selectMode('nrp')">NRP-чат</button><button type="button" class="block-opt" id="opt-infolder" onclick="selectMode('infolder')">В блок</button><button type="button" class="block-opt" id="opt-newfolder" onclick="selectMode('newfolder')">+ Блок</button><button type="button" class="block-opt" id="opt-daily" onclick="selectMode('daily')">Повседневные</button></div><button type="button" class="btn-add-action" id="btnBottomSubmit" onclick="handleBottomSubmit()">Сохранить</button></div>
 </div>
 </div>
-<div class="faq-card" id="faqCard">
-<div class="faq-header" onclick="toggleFaq()"><span>🦊 FAQ</span><span class="faq-arrow">▼</span></div>
-<div class="faq-body">
-<div id="faqCustomList" class="vertical-list"></div>
+<button type="button" class="faq-trigger-btn" onclick="openFaqModal()">🦊 FAQ и Резервная копия</button>
+<div class="faq-modal-overlay" id="faqModal" onclick="if(event.target===this)closeFaqModal()">
+<div class="faq-modal-window">
+<div class="faq-modal-top">
+<span class="faq-modal-title">🦊 FAQ — Правила и команды</span>
+<button type="button" class="faq-modal-close" onclick="closeFaqModal()" title="Закрыть">✕</button>
+</div>
+<div class="faq-modal-scroll" id="faqCustomList"></div>
+<div class="faq-modal-footer">
 <div class="backup-box">
 <div class="backup-title">Резервная копия / Перенос</div>
 <div class="backup-btns"><button type="button" class="backup-btn" id="btnExportData" onclick="exportBackup()">Экспорт (копировать)</button><button type="button" class="backup-btn" onclick="document.getElementById('importArea').classList.toggle('open')">Импорт (вставить)</button></div>
 <div class="import-area" id="importArea"><textarea id="importTextarea" class="import-input" placeholder="Вставь сюда скопированный код:"></textarea><button type="button" class="btn-small btn-save" id="btnApplyImport" onclick="importBackup()">Загрузить данные</button></div>
+</div>
 </div>
 </div>
 </div>
@@ -223,8 +284,24 @@ const faqItems=[
 {title:'RP термины и их описание',text:'Заполню позже! ПОЗЖЕ!'},
 {title:'Команды Администрации',text:'<b>Список доступных команд для администраторов по уровню:</b>\n\n<b>1 Уровень:</b>.\n<b>/a</b> - Чат для Администрации.\n<b>/sp</b> - Слежка за игроком.\n<b>/spoff</b> - Выйти из слежки.\n<b>/az</b> – Телепортация в Административную зону.\n<b>/alic</b> - Просмотр лицензий игрока по <b>ID</b>.\n<b>/admins</b> - Администраторов в онлайне и их уровень, а также своё время в игре.\n<b>/medias</b> - Медиа-партнёров в онлайне.\n<b>/arep</b> - Взять активный репорт.\n<b>/ans</b> - Ответ на репорт (Пример: /ans ID игрока Приветствую, приятной игры на Grand Mobile!).\n<b>/setpass</b> - Игра с ПК (Установление пароля).\n<b>/gm</b> - Включение бессмертия.\n<b>/flip</b> - Перевернуть транспорт по ID игрока (/flip ID игрока).\n<b>/fixcar</b> - Починить транспорт по ID игрока (/fixcar ID игрока).\n<b>/getinfo</b> - Просмотр активных наказаний игрока (Пример: /getinfo ID игрока).\n<b>/hp</b> - Выдать уровень здоровья игроку (Heatpoints) (Пример: /hp ID игрока Значение (От 0 до 100).\n\n<b>2 Уровень:</b>\n<b>/spawn</b> - Телепортировать игрока на место его захода в игру (Пример: /spawn ID игрока).\n<b>/freeze</b> - Заморозить игрока (Пример: /freeze ID игрока).\n<b>/tp</b> - Телепорт по навигатору (GPS).\n<b>/stats</b> - Просмотр статистики игрока (Пример: /stats ID игрока).\n<b>/slap</b> - Подбросить игрока (Пример: /slap ID игрока).\n<b>/mark</b> - Установка маркера для телепортации.\n<b>/gotomark</b> - Телепорт на маркер, установленный командой <b>/mark</b>.\n<b>/weap</b> - Просмотр имеющегося оружия у игрока (Пример: /weap ID игрока).\n<b>/pay</b> – Передача денежных средств игроку (Пример: /pay ID игрока | Сумма).\nПримечание: Максимум 50.000 в минуту.\n<b>/skills</b> – Просмотр навыков умения владением оружия (Пример: /skills ID игрока).\n<b>/kick</b> - Отключить игрока от сервера (Пример: /kick ID игрока | Причина).\n<b>/mute</b> - Выдать блокировку игрового чата (Пример: /mute ID игрока | Время | Причина).\n<b>/unmute</b> - Снять блокировку игрового чата (Пример: /unmute ID игрока).\n<b>/offmute</b> - Выдать блокировку игрового чата игроку, который находится не в онлайне (Пример: /offmute ID игрока | Время | Причина).\n<b>/jail</b> - Выдать Деморган игроку (Пример: /jail ID игрока | Время | Причина).\n<b>/unjail</b> - Выпустить игрока из Деморгана (Пример: /unjail ID игрока).\n<b>/offjail</b> - Выдать Деморган игроку, который находится не в онлайне (Пример: /jail ID игрока | Время | Причина).\n<b>/offunjail</b> - Выпустить игрока из Деморгана, который находится не в сети (Пример: /offunjail NickName игрока).\n<b>/rmute</b> - Выдать блокировку на репорт (Игрок не сможет отправить тикет через «Связь с администрацией» (Пример: /rmute ID игрока | Время | Причина).\n<b>/runmute</b> - Снять блокировку на репорт (Пример: /runmute ID игрока).\n<b>/gotocar</b> - Телепортироваться по ID транспортного средства (Пример: /gotocar ID машины).\n<b>/getcar</b> - Телепортировать транспорт к себе по его ID (Пример: /getcar ID машины).\n<b>/goto</b> - Телепортироваться к игроку по его ID (Пример: /goto ID игрока).\n<b>/checkpunish</b> [Uid/Name] [User ID/Nick_Name] [Кол-во дней] - Проверка истории наказаний за n-ый промежуток времени игрока.\n<b>/heal</b> [ID игрока] - Поднимает игрока, который находится в состоянии нокдауна (Knock Down).\n<b>/deadlist</b> [ID игрока] - Показывает последние 10-ть смертей игрока на аккаунте.\n\n<b>3 Уровень:</b>\n<b>/ban</b> - Выдать блокировку игрового аккаунта игроку (Пример: /ban ID игрока | Время в днях | Причина).\n<b>/warn</b> -  Выдать предупреждение игроку (Пример: /warn ID игрока | Причина).\n<b>/offwarn</b> - Выдать предупреждение игроку, который находится не в онлайне (Пример: /offwarn Nick_Name игрока | Причина).\n<b>/unwarn</b> -  Снять предупреждение игроку (Пример: /unwarn ID игрока).\n<b>/offunwarn</b> - Снять предупреждение игроку, который находится не в онлайне (Пример: /offunwarn Nick_Name игрока).\n<b>/skick</b> - Отключить игрока от сервера без уведомления в чате (Пример: /skick ID игрока).\n<b>/veh_find</b> - Просмотр загруженного транспорта по критериям.\n<b>/gethere</b> - Телепортировать игрока к себе по его ID (Пример: /gethere ID игрока).\n<b>/hpall</b> - Выдать игрокам уровень здоровья в радиусе (Heatpoints).\n<b>/weapall</b> - Отобрать оружие у игроков в радиусе 100 метров.\n<b>/uncuff</b> - Снять наручники или верёвку с игрока по его ID (Пример: /uncuff ID игрока).\n<b>/untie</b> - Снять мешок с игрока по его ID (Пример: /untie ID игрока).\n<b>/find</b> – Просмотр списков людей которые находятся в той или иной фракции.\n<b>/f</b> – Семейный чат | Работает только с компьютера.\n<b>/r</b> – Семейный чат | Работает только с компьютера.\n<b>/d</b> – Семейный чат | Работает только с компьютера.\n<b>/acceptgnews</b> - Одобрить государственную волну.\n<b>/as</b> [Текст] - Отправляет сообщение игрокам в радиусе 100 метров.\n<b>/tempfrac</b> - Тайно добавляет игрока во фракцию на первый ранг.\n\n<b>4 уровень:</b>\n<b>/sban</b> - Выдать игроку блокировку игрового аккаунта, без уведомления в чате (Пример: /sban ID игрока | Время в днях | Причина).\n<b>/unban</b> - Снять блокировку игрового аккаунта.\n<b>/offban</b> - Выдать блокировку игрового аккаунта игроку, который не находится в онлайне (Пример: /offban Nick_Name игрока | Время в днях | Причина).\n<b>/house</b> – Телепортация к дому по его ID (Пример: /house ID дома).\n<b>/biz</b> – Телепортация к бизнесу по его ID (Пример: /biz ID бизнеса).\n<b>/okay</b> – Одобрить игроку смену ника Non-RP формата (Пример: /okay ID игрока).\n<b>/no</b> - Отклонить игроку смену ника Non-RP формата (Пример: /no ID игрока | Причина).\n<b>/setskin</b> - Выдать временный скин игроку по его ID (Пример: /setskin ID игрока | ID скина).\n<b>/rgun</b> – Отобрать всё оружие у игрока по его ID (Пример: /rgun ID игрока).\n<b>/setfuel</b> - Установить кол-во бензина в транспорте по его ID (Пример: /setfuel ID транспорта | Кол-во топлива).\n<b>/getname</b> - Узнать Nick_Name игрока по номеру его аккаунта (Пример: /getname | Номер аккаунта).\n<b>/spcar</b> - Заспавнить транспорт по его ID (Пример: /spcar ID транспорта).\n<b>/spcars</b> - Заспавнить транспорт по критериям.\n<b>/history</b> - Узнать историю смены Nick_Name игрока (Пример: /history Nick_Name игрока).\n<b>/lip</b> - Проверить игрока на твинки (Дополнительные аккаунты) по IP адресу (Пример: /lip IP адрес).\n<b>/leaders</b> - Просмотреть список лидеров, находящихся на своих постах.\n<b>/arm</b> - Выдать бронежилет игроку (Пример: /arm ID игрока | Значение бронежилета от 0 до 100).'}
 ];
-let activeTabIndex=null,managedActionIndex=null,managedFolderId=null,deleteConfirmArmed=false,folderDeleteArmed=false,reportsClearArmed=false,reportsClearTimer=null,reportsPulseTimer=null,swResetArmed=false,swResetTimer=null,addMode='main',newFolderColor='default',editFolderColor='default';
+let activeTabIndex=null,managedActionIndex=null,managedFolderId=null,deleteConfirmArmed=false,folderDeleteArmed=false,reportsClearArmed=false,reportsClearTimer=null,reportsPulseTimer=null,weekClearArmed=false,weekClearTimer=null,totalClearArmed=false,totalClearTimer=null,dayClearArmedIdx=null,dayClearTimer=null,swResetArmed=false,swResetTimer=null,addMode='main',newFolderColor='default',editFolderColor='default';
 let reportsCount=parseInt(localStorage.getItem('calc_reports_count'),10)||0;
+const weekDayLabels=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
+function getTodayMonIndex(){return(new Date().getDay()+6)%7}
+let weekDays=(()=>{try{const saved=JSON.parse(localStorage.getItem('calc_week_days'));if(Array.isArray(saved)&&saved.length===7)return saved.map(n=>Math.max(0,parseInt(n,10)||0));const legacy=JSON.parse(localStorage.getItem('calc_week_reports'));if(legacy&&Array.isArray(legacy.days)&&legacy.days.length===7)return legacy.days.map(n=>Math.max(0,parseInt(n,10)||0))}catch(e){}return[0,0,0,0,0,0,0]})();
+let weekTotalCount=(()=>{const raw=localStorage.getItem('calc_week_total');if(raw!==null)return Math.max(0,parseInt(raw,10)||0);const initVal=weekDays.reduce((a,b)=>a+b,0);localStorage.setItem('calc_week_total',initVal);return initVal})();
+let totalReportsCount=(()=>{const raw=localStorage.getItem('calc_total_reports');if(raw!==null)return Math.max(0,parseInt(raw,10)||0);const initVal=Math.max(reportsCount,weekTotalCount);localStorage.setItem('calc_total_reports',initVal);return initVal})();
+function saveWeekDays(){localStorage.setItem('calc_week_days',JSON.stringify(weekDays))}
+function saveWeekTotal(){localStorage.setItem('calc_week_total',weekTotalCount)}
+function saveTotalReports(){localStorage.setItem('calc_total_reports',totalReportsCount)}
+function resetDayClearArm(){dayClearArmedIdx=null;clearTimeout(dayClearTimer)}
+function handleDayCellClick(idx){if(weekDays[idx]<=0)return;if(dayClearArmedIdx!==idx){resetDayClearArm();resetClearWeekBtn();resetClearTotalBtn();dayClearArmedIdx=idx;renderWeekStats();dayClearTimer=setTimeout(()=>{resetDayClearArm();renderWeekStats()},2500);return}weekDays[idx]=0;resetDayClearArm();saveWeekDays();renderWeekStats()}
+function renderWeekStats(){const grid=document.getElementById('weekGrid');if(!grid)return;const todayIdx=getTodayMonIndex();grid.innerHTML='';weekDays.forEach((cnt,idx)=>{const isArmed=dayClearArmedIdx===idx;const cell=document.createElement('div');cell.className='week-day'+(idx===todayIdx?' today':'')+(cnt>0?' has-val':'')+(isArmed?' confirm-ready':'');if(cnt>0)cell.title='Нажми, чтобы сбросить этот день';cell.onclick=()=>handleDayCellClick(idx);const dName=document.createElement('div');dName.className='week-day-name';dName.textContent=isArmed?'Сброс?':weekDayLabels[idx];const dVal=document.createElement('div');dVal.className='week-day-val';dVal.textContent=isArmed?'×':cnt;cell.appendChild(dName);cell.appendChild(dVal);grid.appendChild(cell)});document.getElementById('weekTotalCount').textContent=weekTotalCount;const allTimeEl=document.getElementById('allTimeReportsCount');if(allTimeEl)allTimeEl.textContent=totalReportsCount}
+function toggleWeekStats(){const panel=document.getElementById('weekStatsPanel'),trig=document.getElementById('reportsTrigger');const isOpen=panel.classList.toggle('open');trig.classList.toggle('open',isOpen);if(isOpen)renderWeekStats();else{resetClearWeekBtn();resetClearTotalBtn();resetDayClearArm()}}
+function resetClearWeekBtn(){weekClearArmed=false;clearTimeout(weekClearTimer);const btn=document.getElementById('btnClearWeek');if(btn){btn.textContent='Очистить неделю';btn.classList.remove('confirm-ready')}}
+function handleClearWeek(){const btn=document.getElementById('btnClearWeek');if(!weekClearArmed){resetDayClearArm();resetClearTotalBtn();renderWeekStats();weekClearArmed=true;btn.textContent='Точно очистить?';btn.classList.add('confirm-ready');clearTimeout(weekClearTimer);weekClearTimer=setTimeout(resetClearWeekBtn,2500);return}weekDays=[0,0,0,0,0,0,0];weekTotalCount=0;saveWeekDays();saveWeekTotal();renderWeekStats();resetClearWeekBtn()}
+function resetClearTotalBtn(){totalClearArmed=false;clearTimeout(totalClearTimer);const btn=document.getElementById('btnClearTotal');if(btn){btn.textContent='Сбросить общее';btn.classList.remove('confirm-ready')}}
+function handleClearTotal(){const btn=document.getElementById('btnClearTotal');if(!totalClearArmed){resetDayClearArm();resetClearWeekBtn();renderWeekStats();totalClearArmed=true;btn.textContent='Точно сбросить?';btn.classList.add('confirm-ready');clearTimeout(totalClearTimer);totalClearTimer=setTimeout(resetClearTotalBtn,2500);return}totalReportsCount=0;saveTotalReports();renderWeekStats();resetClearTotalBtn()}
 let swStart=parseInt(localStorage.getItem('calc_sw_start'),10)||0;
 let swElapsed=parseInt(localStorage.getItem('calc_sw_elapsed'),10)||0;
 let swLastCopyElapsed=parseInt(localStorage.getItem('calc_sw_last_copy'),10)||0;
@@ -250,9 +327,9 @@ function toggleStopwatch(){if(swStart>0){swElapsed+=Date.now()-swStart;swStart=0
 function resetSwBtn(){swResetArmed=false;clearTimeout(swResetTimer);const btn=document.getElementById('btnResetSw');if(btn){btn.textContent='↺';btn.classList.remove('confirm-ready')}}
 function resetStopwatch(){if(swStart===0&&swElapsed===0)return;const btn=document.getElementById('btnResetSw');if(!swResetArmed){swResetArmed=true;btn.textContent='Точно?';btn.classList.add('confirm-ready');clearTimeout(swResetTimer);swResetTimer=setTimeout(resetSwBtn,2500);return}swStart=0;swElapsed=0;swLastCopyElapsed=0;swSavedIdleMins=0;clearInterval(swInterval);swInterval=null;saveStopwatch();updateStopwatchUI();resetSwBtn()}
 function initStopwatch(){updateStopwatchUI();if(swStart>0&&!swInterval)swInterval=setInterval(updateStopwatchUI,500)}
-function updateReportsUI(pulse=false){document.getElementById('reportsCount').textContent=reportsCount;localStorage.setItem('calc_reports_count',reportsCount);if(pulse){const bar=document.getElementById('reportsBar');bar.classList.add('pulse');clearTimeout(reportsPulseTimer);reportsPulseTimer=setTimeout(()=>bar.classList.remove('pulse'),500)}}
-function incrementReports(){reportsCount++;resetClearReportsBtn();updateReportsUI(true)}
-function decrementReports(){if(reportsCount>0){reportsCount--;updateReportsUI(false)}resetClearReportsBtn()}
+function updateReportsUI(pulse=false){document.getElementById('reportsCount').textContent=reportsCount;localStorage.setItem('calc_reports_count',reportsCount);renderWeekStats();if(pulse){const bar=document.getElementById('reportsBar');bar.classList.add('pulse');clearTimeout(reportsPulseTimer);reportsPulseTimer=setTimeout(()=>bar.classList.remove('pulse'),500)}}
+function incrementReports(){reportsCount++;weekDays[getTodayMonIndex()]++;weekTotalCount++;totalReportsCount++;saveWeekDays();saveWeekTotal();saveTotalReports();resetClearReportsBtn();updateReportsUI(true)}
+function decrementReports(){const dIdx=getTodayMonIndex();if(reportsCount>0)reportsCount--;if(weekDays[dIdx]>0){weekDays[dIdx]--;saveWeekDays()}if(weekTotalCount>0){weekTotalCount--;saveWeekTotal()}if(totalReportsCount>0){totalReportsCount--;saveTotalReports()}updateReportsUI(false);resetClearReportsBtn()}
 function resetClearReportsBtn(){reportsClearArmed=false;clearTimeout(reportsClearTimer);const btn=document.getElementById('btnClearReports');if(btn){btn.textContent='Сброс.';btn.classList.remove('confirm-ready')}}
 function handleClearReports(){const btn=document.getElementById('btnClearReports');if(!reportsClearArmed){reportsClearArmed=true;btn.textContent='Точно?';btn.classList.add('confirm-ready');clearTimeout(reportsClearTimer);reportsClearTimer=setTimeout(resetClearReportsBtn,2500);return}reportsCount=0;updateReportsUI(false);resetClearReportsBtn()}
 function fallbackCopy(t){const a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();a.setSelectionRange(0,99999);try{document.execCommand('copy')}catch(e){}document.body.removeChild(a)}
@@ -260,8 +337,10 @@ function writeToClipboard(t){if(navigator.clipboard&&window.isSecureContext){nav
 function saveOpenFolders(){localStorage.setItem('calc_open_folders',JSON.stringify(openFolders))}
 function toggleSection(k){collapsedSections[k]=!collapsedSections[k];localStorage.setItem('calc_collapsed_sections',JSON.stringify(collapsedSections));document.getElementById('sec-'+k).classList.toggle('collapsed',!!collapsedSections[k])}
 function applySectionStates(){['main','nrp','folders','daily'].forEach(k=>document.getElementById('sec-'+k).classList.toggle('collapsed',!!collapsedSections[k]))}
-function renderFaq(){const el=document.getElementById('faqCustomList');el.innerHTML='';faqItems.forEach(item=>{const box=document.createElement('div');box.className='faq-sub';const h=document.createElement('div');h.className='faq-sub-head';h.textContent=item.title;h.onclick=()=>box.classList.toggle('open');const t=document.createElement('div');t.className='faq-sub-text';t.innerHTML=item.text;box.appendChild(h);box.appendChild(t);el.appendChild(box)})}
-function toggleFaq(){const c=document.getElementById('faqCard');if(c.classList.contains('open')){c.classList.remove('open','open-up');return}const spaceBelow=window.innerHeight-c.getBoundingClientRect().bottom;c.classList.toggle('open-up',spaceBelow<260);c.classList.add('open')}
+function renderFaq(){const el=document.getElementById('faqCustomList');el.innerHTML='';faqItems.forEach(item=>{const box=document.createElement('div');box.className='faq-sub';const h=document.createElement('div');h.className='faq-sub-head';h.textContent=item.title;h.onclick=()=>{const wasOpen=box.classList.contains('open');el.querySelectorAll('.faq-sub.open').forEach(other=>other.classList.remove('open'));if(!wasOpen){box.classList.add('open');setTimeout(()=>box.scrollIntoView({behavior:'smooth',block:'nearest'}),60)}};const t=document.createElement('div');t.className='faq-sub-text';t.innerHTML=item.text;box.appendChild(h);box.appendChild(t);el.appendChild(box)})}
+function openFaqModal(){document.getElementById('faqModal').classList.add('open');document.body.classList.add('modal-open')}
+function closeFaqModal(){document.getElementById('faqModal').classList.remove('open');document.body.classList.remove('modal-open')}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeFaqModal()});
 function renderColorDots(containerId,activeColor,onSelect){const el=document.getElementById(containerId);el.innerHTML='';folderColors.forEach(c=>{const d=document.createElement('div');d.className='color-dot'+(c===activeColor?' selected':'');d.dataset.color=c;d.onclick=()=>{onSelect(c);renderColorDots(containerId,c,onSelect)};el.appendChild(d)})}
 function selectMode(m){addMode=m;['main','nrp','infolder','newfolder','daily'].forEach(k=>document.getElementById('opt-'+k).classList.toggle('selected',k===m));document.getElementById('cmdInputsRow').style.display=m==='newfolder'?'none':'flex';document.getElementById('folderInputWrap').style.display=m==='newfolder'?'block':'none';if(m==='newfolder')renderColorDots('newFolderColors',newFolderColor,c=>{newFolderColor=c});document.getElementById('targetFolderSelect').classList.toggle('visible',m==='infolder');document.getElementById('btnBottomSubmit').textContent=m==='newfolder'?'Создать.':'Сохранить.'}
 function updateFolderSelects(){const sel=document.getElementById('targetFolderSelect'),cur=sel.value;sel.innerHTML='';if(!foldersData.length){const o=document.createElement('option');o.value='';o.textContent='Сперва создай Блок (+ Блок)';sel.appendChild(o)}else{foldersData.forEach(f=>{const o=document.createElement('option');o.value=f.id;o.textContent='Блок: '+f.title;sel.appendChild(o)});if(cur&&foldersData.some(f=>f.id===cur))sel.value=cur}}
@@ -284,8 +363,8 @@ function handleDeleteClick(){if(managedActionIndex===null)return;const delBtn=do
 function handleFolderDeleteClick(){if(!managedFolderId)return;const delBtn=document.getElementById('btnDeleteFolder');if(!folderDeleteArmed){folderDeleteArmed=true;delBtn.textContent='Точно удалить?';delBtn.classList.add('confirm-ready');return}foldersData=foldersData.filter(f=>f.id!==managedFolderId);delete openFolders[managedFolderId];saveOpenFolders();for(let i=customActions.length-1;i>=0;i--)if(customActions[i].folderId===managedFolderId)customActions.splice(i,1);localStorage.setItem('calc_folders',JSON.stringify(foldersData));localStorage.setItem('calc_custom_actions',JSON.stringify(customActions));closeAllManageMenus()}
 function handleBottomSubmit(){if(addMode==='newfolder'){const fIn=document.getElementById('newFolderTitle'),title=fIn.value;if(title==='')return;const id='f_'+Date.now();foldersData.push({id,title,color:newFolderColor});localStorage.setItem('calc_folders',JSON.stringify(foldersData));openFolders[id]=true;saveOpenFolders();collapsedSections.folders=false;localStorage.setItem('calc_collapsed_sections',JSON.stringify(collapsedSections));applySectionStates();fIn.value='';renderAll();selectMode('infolder');document.getElementById('targetFolderSelect').value=id;return}const nIn=document.getElementById('newActionName'),cIn=document.getElementById('newActionCmd'),n=nIn.value,c=cIn.value;if(n===''&&c==='')return;if(addMode==='infolder'){const fid=document.getElementById('targetFolderSelect').value;if(!fid)return;customActions.push({name:n===''?c:n,command:c===''?n:c,block:'folder',folderId:fid});openFolders[fid]=true;saveOpenFolders();collapsedSections.folders=false}else{customActions.push({name:n===''?c:n,command:c===''?n:c,block:addMode,folderId:null});collapsedSections[addMode]=false}localStorage.setItem('calc_collapsed_sections',JSON.stringify(collapsedSections));applySectionStates();localStorage.setItem('calc_custom_actions',JSON.stringify(customActions));nIn.value='';cIn.value='';renderAll()}
 function copyActionChip(chipEl,i,cmdText,block){writeToClipboard(cmdText);if(block==='main'){incrementReports();startStopwatch()}resetSwIdleTimer();clearTimeout(actionCopyTimers[i]);chipEl.dataset.copyText=chipEl.offsetWidth<95?'✓':'Скопировано!';chipEl.classList.add('copied');actionCopyTimers[i]=setTimeout(()=>{chipEl.classList.remove('copied')},1200)}
-function exportBackup(){const payload=JSON.stringify({tabs:tabsData,folders:foldersData,actions:customActions,reports:reportsCount});writeToClipboard(payload);const btn=document.getElementById('btnExportData');btn.classList.add('ok');btn.textContent='Скопировано!';setTimeout(()=>{btn.classList.remove('ok');btn.textContent='Экспорт (копировать)'},1500)}
-function importBackup(){const txt=document.getElementById('importTextarea').value.trim(),btn=document.getElementById('btnApplyImport');if(!txt)return;try{const d=JSON.parse(txt);if(Array.isArray(d.tabs)&&d.tabs.length>=2){tabsData=d.tabs;localStorage.setItem('calc_top_tabs',JSON.stringify(tabsData))}if(Array.isArray(d.folders)){foldersData=d.folders;localStorage.setItem('calc_folders',JSON.stringify(foldersData))}if(Array.isArray(d.actions)){customActions.length=0;d.actions.forEach(x=>customActions.push(x));localStorage.setItem('calc_custom_actions',JSON.stringify(customActions))}if(typeof d.reports==='number'){reportsCount=Math.max(0,d.reports);updateReportsUI(false)}renderTabs();renderAll();document.getElementById('importTextarea').value='';btn.textContent='Готово!';setTimeout(()=>{btn.textContent='Загрузить данные';document.getElementById('importArea').classList.remove('open')},1200)}catch(e){btn.textContent='Ошибка формата!';setTimeout(()=>{btn.textContent='Загрузить данные'},1500)}}
+function exportBackup(){const payload=JSON.stringify({tabs:tabsData,folders:foldersData,actions:customActions,reports:reportsCount,weekDays:weekDays,weekTotal:weekTotalCount,totalReports:totalReportsCount});writeToClipboard(payload);const btn=document.getElementById('btnExportData');btn.classList.add('ok');btn.textContent='Скопировано!';setTimeout(()=>{btn.classList.remove('ok');btn.textContent='Экспорт (копировать)'},1500)}
+function importBackup(){const txt=document.getElementById('importTextarea').value.trim(),btn=document.getElementById('btnApplyImport');if(!txt)return;try{const d=JSON.parse(txt);if(Array.isArray(d.tabs)&&d.tabs.length>=2){tabsData=d.tabs;localStorage.setItem('calc_top_tabs',JSON.stringify(tabsData))}if(Array.isArray(d.folders)){foldersData=d.folders;localStorage.setItem('calc_folders',JSON.stringify(foldersData))}if(Array.isArray(d.actions)){customActions.length=0;d.actions.forEach(x=>customActions.push(x));localStorage.setItem('calc_custom_actions',JSON.stringify(customActions))}const importedDays=Array.isArray(d.weekDays)?d.weekDays:(d.weekStats&&Array.isArray(d.weekStats.days)?d.weekStats.days:null);if(importedDays&&importedDays.length===7){weekDays=importedDays.map(n=>Math.max(0,parseInt(n,10)||0));saveWeekDays()}if(typeof d.weekTotal==='number'){weekTotalCount=Math.max(0,d.weekTotal);saveWeekTotal()}else if(importedDays){weekTotalCount=weekDays.reduce((a,b)=>a+b,0);saveWeekTotal()}if(typeof d.totalReports==='number'){totalReportsCount=Math.max(0,d.totalReports);saveTotalReports()}if(typeof d.reports==='number'){reportsCount=Math.max(0,d.reports);updateReportsUI(false)}else{renderWeekStats()}renderTabs();renderAll();document.getElementById('importTextarea').value='';btn.textContent='Готово!';setTimeout(()=>{btn.textContent='Загрузить данные';document.getElementById('importArea').classList.remove('open')},1200)}catch(e){btn.textContent='Ошибка формата!';setTimeout(()=>{btn.textContent='Загрузить данные'},1500)}}
 const bottomBox=document.querySelector('.add-action-wrapper');bottomBox.addEventListener('pointerdown',()=>bottomBox.classList.add('glow'));bottomBox.addEventListener('focusin',()=>bottomBox.classList.add('glow'));document.addEventListener('pointerdown',e=>{if(!bottomBox.contains(e.target))bottomBox.classList.remove('glow')});
 initStopwatch();
 updateReportsUI(false);
